@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CalendarExport, EventCard, Logo, MicButton, Orb, RewardToast, Sparkle } from "@/components/ui";
+import { CalendarExport, EventCard, Logo, MicButton, Orb, RewardToast, SendIcon, Sparkle, TypingBubble } from "@/components/ui";
 import { reminderTimes } from "@/lib/calendar";
 import { CLOSE_APP, CRISIS_REPLY, detectCrisis, isAffirmative, isDecline, runIntent, suggestedChips } from "@/lib/intents";
 import { planFor } from "@/lib/plans";
@@ -388,6 +388,7 @@ export default function Home() {
               </p>
             ))}
             {voice.interim && <p className="max-w-[88%] self-end rounded-2xl bg-blue/20 px-4 py-2 italic">{voice.interim}</p>}
+            {busy && <TypingBubble />}
 
             {card.events && !card.added && (
               <div className="flex flex-col gap-2">
@@ -481,7 +482,13 @@ export default function Home() {
               }}
             >
               <input className="field min-w-0 flex-1" value={text} onChange={(e) => setText(e.target.value)} placeholder="Ask Peaches anything…" aria-label="Message Peaches" />
-              <MicButton state={voice.state} disabled={!voice.supported.stt || busy} onPress={() => (voice.state === "listening" ? voice.stopListening() : voice.listen())} />
+              {text.trim() ? (
+                <button type="submit" disabled={busy} aria-label="Send message" className="btn-primary !h-16 !w-16 !min-h-0 !rounded-full !p-0 shrink-0">
+                  <SendIcon />
+                </button>
+              ) : (
+                <MicButton state={voice.state} disabled={!voice.supported.stt || busy} onPress={() => (voice.state === "listening" ? voice.stopListening() : voice.listen())} />
+              )}
             </form>
             {lastPeaches && (
               <p className="sr-only" aria-live="polite">

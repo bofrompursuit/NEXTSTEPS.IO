@@ -7,7 +7,7 @@
   --bg-2: #8ea98b;
   --bg-shadow: rgba(40, 62, 40, 0.18);
   --ink: #1d2a24;
-  --ink-soft: #4b5a52;
+  --ink-soft: #2c3932;
   --card: rgba(255, 255, 255, 0.78);
   --card-strong: #ffffff;
   --card-edge: rgba(255, 255, 255, 0.9);
@@ -208,6 +208,31 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* Interactive feedback: hover lift, press squish, crisp focus */
+.btn-ghost, .chip, a.pill, button.pill {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+@media (hover: hover) {
+  .btn-ghost:hover, .chip:not(:disabled):hover, a.pill:hover, button.pill:hover { transform: translateY(-1px); }
+  .btn-ghost:hover { background: var(--card-strong); }
+}
+.btn-ghost:active, .chip:not(:disabled):active, a.pill:active, button.pill:active { transform: translateY(1px) scale(0.98); }
+.chip:disabled { opacity: 0.5; }
+.btn-primary:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+.marquee:hover, .marquee:focus-within { animation-play-state: paused; }
+
+/* "Peaches is thinking" bubble */
+.typing span { display: inline-block; width: 7px; height: 7px; border-radius: 999px; background: currentColor; opacity: 0.4; animation: typing 1s ease-in-out infinite; }
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typing { 0%, 100% { transform: translateY(0); opacity: 0.4; } 50% { transform: translateY(-4px); opacity: 1; } }
+
+/* Foldables / dual-screen (iPhone Duo): keep content off the hinge */
+@media (horizontal-viewport-segments: 2) {
+  .hero-split { display: grid; grid-template-columns: env(viewport-segment-width 0 0) env(viewport-segment-width 1 0); column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0)); text-align: left; }
+  .hero-split > * { justify-self: center; padding-inline: 1.5rem; }
+}
+
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 

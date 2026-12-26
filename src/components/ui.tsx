@@ -26,6 +26,23 @@ export function MicIcon({ className = "h-7 w-7" }: { className?: string }) {
   );
 }
 
+export function SendIcon({ className = "h-6 w-6" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  );
+}
+
+export function TypingBubble() {
+  return (
+    <p role="status" className="typing flex items-center gap-1.5 self-start rounded-2xl bg-white/80 px-4 py-3 text-ink-soft dark:bg-white/10">
+      <span className="sr-only">Peaches is thinking…</span>
+      <span aria-hidden /> <span aria-hidden /> <span aria-hidden />
+    </p>
+  );
+}
+
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2 font-extrabold tracking-tight text-ink">

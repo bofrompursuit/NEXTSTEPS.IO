@@ -49,19 +49,18 @@ export default function Landing() {
         )}
       </header>
 
-      <section className="flex flex-1 flex-col items-center justify-center gap-7 py-8 text-center lg:flex-row lg:gap-16 lg:text-left">
+      <section className="hero-split flex flex-1 flex-col items-center justify-center gap-7 py-8 text-center md:flex-row md:gap-10 md:text-left lg:gap-16">
         <div className="flex flex-col items-center gap-3">
           <Orb size={168} state={voice.state} onClick={hello} label="Say hello to Peaches" />
           <p className="text-sm font-semibold text-ink-soft">{said ? "That's Peaches 🍑" : "Tap Peaches to say hi"}</p>
         </div>
 
-        <div className="flex w-full max-w-xl flex-col items-center gap-6 lg:items-start">
-          <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+        <div className="flex w-full max-w-xl flex-col items-center gap-6 md:items-start">
+          <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
             Your next chapter starts with <span className="bg-gradient-to-r from-blue to-sky-400 bg-clip-text text-transparent">one step.</span>
           </h1>
           <p className="text-lg text-ink-soft">
-            Tell Peaches where you are and where you want to be. She builds a 4-week plan, then finds the run club, books it, texts the
-            reminder and cheers you on.
+            Tell Peaches where you are and where you want to be. She&apos;ll build your 4-week plan and help you take every step.
           </p>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Link href={returning ? "/home" : "/start"} className="btn-primary text-lg">

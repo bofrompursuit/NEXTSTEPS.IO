@@ -364,7 +364,7 @@ export default function Onboarding() {
         )}
 
         {error && (
-          <p role="alert" className="pill rim-pink px-4 py-3 text-sm font-semibold">
+          <p role="alert" className="pill rim-pink pop px-4 py-3 text-sm font-semibold">
             {error}
           </p>
         )}
