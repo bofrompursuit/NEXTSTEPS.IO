@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Logo, Orb, Sparkle } from "@/components/ui";
 import { PRICES, purchase, supportsApplePay } from "@/lib/purchases";
 import { useAppState } from "@/lib/store";
+import { SiteFooter } from "@/components/SiteFooter";
 
 const RAILS = [
   { title: "Live events this month", rim: "rim-peach", items: ["Hosted group run + brunch", "Goal-setting workshop", "Pace-group clinic"] },
@@ -22,7 +23,7 @@ export default function Pro() {
   const isPro = s.entitlement === "pro";
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-5xl flex-col gap-6 px-4 pb-12 pt-[max(1rem,env(safe-area-inset-top))]">
+    <main className="mx-auto flex min-h-dvh max-w-5xl flex-col gap-6 px-4 pb-[max(3rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]">
       <header className="flex items-center justify-between py-2">
         <Logo />
         <Link href="/home" className="btn-ghost text-sm">
@@ -83,6 +84,7 @@ export default function Pro() {
         </button>
         <p className="text-xs text-ink-soft">Demo build: checkout is simulated. Prices are placeholders.</p>
       </section>
+      <SiteFooter />
     </main>
   );
 }

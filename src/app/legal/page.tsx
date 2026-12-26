@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata = { title: "Terms & Privacy · Next Steps.IO" };
 
 export default function Legal() {
   return (
-    <main className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-8">
+    <main className="mx-auto flex max-w-2xl flex-col gap-6 px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(2rem,env(safe-area-inset-top))]">
       <Link href="/" className="btn-ghost self-start text-sm">
         ← Back
       </Link>
@@ -22,6 +23,7 @@ export default function Legal() {
           <li>In this demo build, your data stays on this device.</li>
         </ul>
       </section>
+      <SiteFooter />
     </main>
   );
 }

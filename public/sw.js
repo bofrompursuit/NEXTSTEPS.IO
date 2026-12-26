@@ -1,6 +1,6 @@
 // Offline shell: cache app pages and static assets; network-first for navigation.
-const CACHE = "nextsteps-v1";
-const SHELL = ["/", "/start", "/trial", "/home", "/pro", "/icon.svg"];
+const CACHE = "nextsteps-v2";
+const SHELL = ["/", "/start", "/trial", "/home", "/pro", "/icon.svg", "/icon.png", "/apple-touch-icon.png", "/venmo-qr.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

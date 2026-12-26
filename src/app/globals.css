@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Landscape phones / StandBy-style short screens, and narrow foldable cover screens */
+@custom-variant short (@media (orientation: landscape) and (max-height: 500px));
+@custom-variant cover (@media (max-width: 359px));
+
 /* Palette from the reference: sage backdrop, frosted glossy pills with colored rims,
    electric-blue gradient CTA, peach / pink / mint / butter accents. */
 :root {
@@ -72,6 +76,9 @@ body {
   font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;
   overflow-x: clip;
+  /* Keep content clear of the notch / Dynamic Island in landscape */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 /* Glossy frosted pill / card with a gradient rim. Set --rim to recolor. */
@@ -231,6 +238,32 @@ body {
 @media (horizontal-viewport-segments: 2) {
   .hero-split { display: grid; grid-template-columns: env(viewport-segment-width 0 0) env(viewport-segment-width 1 0); column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0)); text-align: left; }
   .hero-split > * { justify-self: center; padding-inline: 1.5rem; }
+}
+
+/* Footer link stays legible on dark cards */
+:root[data-theme="dark"] .site-footer .text-blue { color: #8fb6ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-footer .text-blue { color: #8fb6ff; } }
+
+/* StandBy / always-on / folded cover display: landscape + short height.
+   Big, glanceable, high-contrast: drop decoration and secondary rows. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .standby-hide { display: none; }
+  body { background-attachment: scroll; }
+}
+/* Narrow outer cover screens (folded foldables) */
+@media (max-width: 359px) {
+  .btn-primary { padding: 0 1.1rem; }
+  .pill { border-radius: 18px; }
+}
+/* High-contrast request (OS setting) and always-on dimmed displays */
+@media (prefers-contrast: more) {
+  :root { --ink-soft: var(--ink); --card: var(--card-strong); }
+  .pill, .chip, .btn-ghost, .field { backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 0 0 2px var(--ink) inset; }
+  .btn-primary { background: var(--blue-1); }
+}
+@media (forced-colors: active) {
+  .pill::before { display: none; }
+  .pill, .chip, .btn-ghost, .btn-primary { border: 2px solid CanvasText; }
 }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }

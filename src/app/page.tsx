@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Logo, Orb, Sparkle } from "@/components/ui";
+import { SiteFooter } from "@/components/SiteFooter";
 import { PRESET_TRANSITIONS } from "@/lib/transitions";
 import { logIn, logOut, useAppState, useHydrated } from "@/lib/store";
 import { useRouter } from "next/navigation";
@@ -35,7 +36,7 @@ export default function Landing() {
   };
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-6xl flex-col px-4 pb-10 pt-[max(1rem,env(safe-area-inset-top))]">
+    <main className="mx-auto flex min-h-dvh max-w-6xl flex-col px-4 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] short:pb-4">
       <header className="flex items-center justify-between py-2">
         <Logo />
         {returning ? (
@@ -49,14 +50,14 @@ export default function Landing() {
         )}
       </header>
 
-      <section className="hero-split flex flex-1 flex-col items-center justify-center gap-7 py-8 text-center md:flex-row md:gap-10 md:text-left lg:gap-16">
+      <section className="hero-split flex flex-1 flex-col items-center justify-center gap-7 py-8 text-center short:flex-row short:gap-8 short:py-2 short:text-left md:flex-row md:gap-10 md:text-left lg:gap-16">
         <div className="flex flex-col items-center gap-3">
           <Orb size={168} state={voice.state} onClick={hello} label="Say hello to Peaches" />
           <p className="text-sm font-semibold text-ink-soft">{said ? "That's Peaches 🍑" : "Tap Peaches to say hi"}</p>
         </div>
 
         <div className="flex w-full max-w-xl flex-col items-center gap-6 md:items-start">
-          <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="text-4xl short:text-3xl cover:text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
             Your next chapter starts with <span className="bg-gradient-to-r from-blue to-sky-400 bg-clip-text text-transparent">one step.</span>
           </h1>
           <p className="text-lg text-ink-soft">
@@ -70,7 +71,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <section aria-label="Sample transitions" className="relative -mx-4 overflow-hidden py-4">
+      <section aria-label="Sample transitions" className="standby-hide relative -mx-4 overflow-hidden py-4">
         <div className="marquee flex w-max gap-4 px-4">
           {[...PRESET_TRANSITIONS, ...PRESET_TRANSITIONS].map((t, i) => (
             <Link
@@ -87,6 +88,8 @@ export default function Landing() {
           ))}
         </div>
       </section>
+
+      <SiteFooter className="standby-hide" />
     </main>
   );
 }
